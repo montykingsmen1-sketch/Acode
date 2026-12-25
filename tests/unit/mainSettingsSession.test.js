@@ -16,16 +16,20 @@ const mocks = vi.hoisted(() => {
 		},
 		editorSettings: subPage("editor"),
 		scrollSettings: subPage("scroll"),
+		aiProfiles: vi.fn(),
+		socialComposer: vi.fn(),
 	};
 });
 
 vi.mock("components/settingsPage", () => ({
-	default: () => {
+	default: (title, items, callback) => {
 		const closeCallbacks = [];
 		return {
 			show: vi.fn(),
 			getListElement: () => ({ querySelector: () => ({}) }),
 			onClose: (callback) => closeCallbacks.push(callback),
+			items,
+			trigger: (key) => callback.call({}, key),
 			close: () => {
 				for (const callback of closeCallbacks) callback();
 			},
@@ -60,8 +64,10 @@ vi.mock("lib/startAd", () => ({
 	subscribePrivacyState: vi.fn(),
 }));
 vi.mock("pages/about", () => ({ default: vi.fn() }));
+vi.mock("pages/aiProfiles", () => ({ default: mocks.aiProfiles }));
 vi.mock("pages/changelog/changelog", () => ({ default: vi.fn() }));
 vi.mock("pages/plugins", () => ({ default: vi.fn() }));
+vi.mock("pages/socialComposer", () => ({ default: mocks.socialComposer }));
 vi.mock("pages/sponsors", () => ({ default: vi.fn() }));
 vi.mock("pages/themeSetting", () => ({ default: vi.fn() }));
 vi.mock("settings/appSettings", () => ({ default: vi.fn(() => ({})) }));
@@ -131,4 +137,18 @@ it("gives a Settings page opened beneath back its own entries", () => {
 	for (const key of pageKeys) {
 		expect(Object.getOwnPropertyNames(mocks.uiSettings)).not.toContain(key);
 	}
+});
+
+it("opens AI persona profiles from the Tools settings group", async () => {
+	mainSettings();
+	const main = mocks.uiSettings["main-settings"];
+
+	expect(main.items).toContainEqual(
+		expect.objectContaining({ key: "ai-profiles" }),
+	);
+	await main.trigger("ai-profiles");
+
+	expect(mocks.aiProfiles).toHaveBeenCalledOnce();
+	await main.trigger("social-hub");
+	expect(mocks.socialComposer).toHaveBeenCalledOnce();
 });
