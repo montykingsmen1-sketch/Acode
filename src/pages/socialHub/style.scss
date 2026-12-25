@@ -1,0 +1,81 @@
+.social-hub-content {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 16px;
+}
+
+.social-hub-card {
+	border: 1px solid currentColor;
+	border-radius: 8px;
+	padding: 16px;
+}
+
+.social-hub-card h2 {
+	font-size: 1.1rem;
+	margin: 0 0 12px;
+}
+
+.social-hub-card label,
+.social-hub-card textarea,
+.social-hub-card input[type="datetime-local"] {
+	display: block;
+	width: 100%;
+}
+
+.social-hub-card textarea,
+.social-hub-card input[type="datetime-local"] {
+	box-sizing: border-box;
+	margin: 6px 0 16px;
+	padding: 10px;
+}
+
+.social-hub-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.social-hub-status {
+	min-height: 1.25em;
+}
+
+.social-hub-status.error {
+	color: var(--error-color, #b00020);
+}
+
+.social-hub-posts,
+.social-hub-checklist {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.social-hub-post {
+	border-top: 1px solid currentColor;
+	padding-top: 12px;
+}
+
+.social-hub-post-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: space-between;
+}
+
+.social-hub-post-content {
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+.social-hub-checklist-item {
+	align-items: flex-start;
+	display: flex !important;
+	gap: 8px;
+}
+
+.social-hub-checklist-item input {
+	flex: 0 0 auto;
+	margin-top: 3px;
+	width: auto !important;
+}
