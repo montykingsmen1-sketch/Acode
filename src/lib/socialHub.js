@@ -1,6 +1,8 @@
 import {
+	assertNoSensitiveContent,
 	createEmptyState,
 	createId,
+	scrubSensitiveSocialState,
 	validatePostSafety,
 	validateProfileBio,
 	validateProfileName,
@@ -42,6 +44,7 @@ export default class SocialHubStore {
 
 	saveDraft(content) {
 		const post = this.#createPost(content, "draft");
+		assertNoSensitiveContent(post.content);
 		this.#updatePosts((posts) => [post, ...posts]);
 		return post;
 	}
@@ -170,7 +173,9 @@ export default class SocialHubStore {
 		}
 
 		state.aiProfiles ||= [];
-		return state;
+		const scrubbed = scrubSensitiveSocialState(state);
+		if (scrubbed.changed) this.#writeState(scrubbed.state);
+		return scrubbed.state;
 	}
 
 	#writeState(state) {

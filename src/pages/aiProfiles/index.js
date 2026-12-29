@@ -14,7 +14,7 @@ export default function AIProfiles() {
 				<h2>{strings["social ai profiles"] || "AI persona profiles"}</h2>
 				<p>
 					{strings["social ai profiles note"] ||
-						"Create local profile drafts for AI personas. Acode will not register or operate accounts on social platforms."}
+						"Create local profile drafts for AI personas. Acode will not register or operate accounts on social platforms. Names and bios cannot include email addresses, phone numbers, or passwords."}
 				</p>
 				<label htmlFor="social-profile-name">
 					{strings["social profile name"] || "Profile name"}

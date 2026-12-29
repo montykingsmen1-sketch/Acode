@@ -12,17 +12,28 @@ export function createId() {
 	return globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
 }
 
+export function hasSensitiveContent(content) {
+	return (
+		typeof content === "string" &&
+		sensitiveContentPatterns.some((pattern) => pattern.test(content))
+	);
+}
+
+export function assertNoSensitiveContent(content) {
+	if (hasSensitiveContent(content)) {
+		throw new Error(
+			"Remove personal contact information or exposed credentials.",
+		);
+	}
+}
+
 export function validatePostSafety(content, safetyReviewed) {
 	if (!safetyReviewed) {
 		throw new Error(
 			"Review the post for safety and privacy before scheduling or sending.",
 		);
 	}
-	if (sensitiveContentPatterns.some((pattern) => pattern.test(content))) {
-		throw new Error(
-			"Remove personal contact information or exposed credentials before posting.",
-		);
-	}
+	assertNoSensitiveContent(content);
 }
 
 export function validateProfileName(name) {
@@ -32,7 +43,9 @@ export function validateProfileName(name) {
 	if (name.trim().length > 80) {
 		throw new Error("AI profile names must be 80 characters or fewer.");
 	}
-	return name.trim();
+	const normalizedName = name.trim();
+	assertNoSensitiveContent(normalizedName);
+	return normalizedName;
 }
 
 export function validateProfileBio(bio) {
@@ -42,5 +55,27 @@ export function validateProfileBio(bio) {
 	if (bio.trim().length > 500) {
 		throw new Error("AI profile bios must be 500 characters or fewer.");
 	}
-	return bio.trim();
+	const normalizedBio = bio.trim();
+	assertNoSensitiveContent(normalizedBio);
+	return normalizedBio;
+}
+
+export function scrubSensitiveSocialState(state) {
+	const posts = state.posts.filter(
+		(post) => !hasSensitiveContent(post?.content),
+	);
+	const aiProfiles = state.aiProfiles.filter(
+		(profile) =>
+			!hasSensitiveContent(profile?.name) && !hasSensitiveContent(profile?.bio),
+	);
+	const changed =
+		posts.length !== state.posts.length ||
+		aiProfiles.length !== state.aiProfiles.length;
+
+	if (!changed) return { state, changed: false };
+
+	return {
+		state: { ...state, posts, aiProfiles },
+		changed: true,
+	};
 }

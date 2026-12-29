@@ -13,7 +13,7 @@ export default function SocialComposer() {
 				<h2>{strings["social compose"] || "Create a post"}</h2>
 				<p>
 					{strings["social safe review note"] ||
-						"Before scheduling or sending, review for privacy, harm, respect, and accuracy. Acode also blocks obvious email addresses, phone numbers, and credential patterns. Automated checks are not comprehensive."}
+						"Before saving, scheduling, or sending, review for privacy, harm, respect, and accuracy. Acode also blocks obvious email addresses, phone numbers, and credential patterns. Automated checks are not comprehensive."}
 				</p>
 				<p>
 					{strings["social local schedule note"] ||
