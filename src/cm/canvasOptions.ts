@@ -244,7 +244,7 @@ export function getCanvasFont(settings: Settings, family: string): FontSpec {
 	const lineHeight = Number(settings.lineHeight);
 	return {
 		family,
-		size: fontSizeToPx(settings.fontSize || "12px"),
+		size: fontSizeToPx(settings.fontSize || "14px"),
 		lineHeight:
 			Number.isFinite(lineHeight) && lineHeight > 0 ? lineHeight : 1.4,
 	};

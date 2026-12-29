@@ -381,7 +381,7 @@ export function createSearchResultView(
 
 	const theme = EditorView.theme({
 		"&": {
-			fontSize: String(appSettings?.value?.fontSize || "12px"),
+			fontSize: String(appSettings?.value?.fontSize || "14px"),
 			lineHeight: String(appSettings?.value?.lineHeight || 1.5),
 		},
 		".cm-content": {

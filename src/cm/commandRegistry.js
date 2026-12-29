@@ -1498,8 +1498,8 @@ async function openInAppBrowserCommand() {
 }
 
 function adjustFontSize(delta) {
-	const current = settings?.value?.fontSize || "12px";
-	const numeric = Number.parseInt(current, 10) || 12;
+	const current = settings?.value?.fontSize || "14px";
+	const numeric = Number.parseInt(current, 10) || 14;
 	const next = Math.min(72, Math.max(6, numeric + delta));
 	settings.value.fontSize = `${next}px`;
 	settings.update(false);
