@@ -130,7 +130,7 @@ class Settings {
 			search: this.#searchSettings,
 			lang: "en-us",
 			uiZoom: 100,
-			fontSize: "12px",
+			fontSize: "14px",
 			cursorWidth: 2,
 			editorTheme: "one_dark",
 			editorRenderer: "dom",

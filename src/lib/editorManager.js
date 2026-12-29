@@ -1065,7 +1065,7 @@ async function EditorManager($header, $body) {
 	}
 
 	function makeFontTheme() {
-		const fontSize = appSettings?.value?.fontSize || "12px";
+		const fontSize = appSettings?.value?.fontSize || "14px";
 		const lineHeight = appSettings?.value?.lineHeight || 1.4;
 		const fontFamily = getEditorFontFamily();
 		return EditorView.theme({
