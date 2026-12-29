@@ -67,6 +67,22 @@ it("requires a safety review and blocks obvious personal data before posting", a
 	);
 });
 
+it("blocks drafts that contain emails, phone numbers, or credential patterns", () => {
+	const store = new SocialHubStore(storage, demoProvider);
+
+	expect(() => store.saveDraft("Contact me at person@example.com")).toThrow(
+		"Remove personal contact information",
+	);
+	expect(() => store.saveDraft("Call 555-123-4567")).toThrow(
+		"Remove personal contact information",
+	);
+	expect(() => store.saveDraft("My password: abc123")).toThrow(
+		"Remove personal contact information",
+	);
+	expect(store.getState().posts).toEqual([]);
+	expect(storage.getItem(storageKey)).toBeNull();
+});
+
 it("stores the account-security checklist locally without account credentials", () => {
 	const store = new SocialHubStore(storage, demoProvider);
 
@@ -108,6 +124,76 @@ it("validates local AI profile names and bio length", () => {
 	expect(() => store.createAIProfile("Persona", "x".repeat(501))).toThrow(
 		"500 characters or fewer",
 	);
+});
+
+it("blocks AI persona profiles that contain emails, phone numbers, or credential patterns", () => {
+	const store = new SocialHubStore(storage, demoProvider);
+
+	expect(() =>
+		store.createAIProfile("Persona", "Email me at person@example.com"),
+	).toThrow("Remove personal contact information");
+	expect(() =>
+		store.createAIProfile("Call 555-123-4567", "A local bio"),
+	).toThrow("Remove personal contact information");
+	expect(() => store.createAIProfile("Persona", "My password: abc123")).toThrow(
+		"Remove personal contact information",
+	);
+	expect(store.getState().aiProfiles).toEqual([]);
+	expect(storage.getItem(storageKey)).toBeNull();
+});
+
+it("removes previously saved posts and profiles that contain sensitive content", () => {
+	storage.setItem(
+		storageKey,
+		JSON.stringify({
+			posts: [
+				{
+					id: "safe-post",
+					content: "A local draft",
+					status: "draft",
+				},
+				{
+					id: "secret-post",
+					content: "Contact me at person@example.com",
+					status: "draft",
+				},
+			],
+			securityChecklist: {},
+			aiProfiles: [
+				{
+					id: "safe-profile",
+					name: "Sample persona",
+					bio: "A local profile draft",
+				},
+				{
+					id: "secret-profile",
+					name: "Persona",
+					bio: "My password: abc123",
+				},
+			],
+		}),
+	);
+	const store = new SocialHubStore(storage, demoProvider);
+
+	expect(store.getState()).toEqual({
+		posts: [
+			{
+				id: "safe-post",
+				content: "A local draft",
+				status: "draft",
+			},
+		],
+		securityChecklist: {},
+		aiProfiles: [
+			{
+				id: "safe-profile",
+				name: "Sample persona",
+				bio: "A local profile draft",
+			},
+		],
+	});
+	expect(storage.getItem(storageKey)).not.toContain("person@example.com");
+	expect(storage.getItem(storageKey)).not.toContain("password");
 });
 
 it("surfaces malformed saved state instead of silently replacing it", () => {
