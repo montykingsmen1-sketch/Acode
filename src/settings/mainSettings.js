@@ -12,9 +12,11 @@ import { requestProPurchase, restorePurchases } from "lib/removeAds";
 import appSettings from "lib/settings";
 import settings from "lib/settings";
 import { showPrivacyOptions, subscribePrivacyState } from "lib/startAd";
+import AIProfiles from "pages/aiProfiles";
 import appIconSetting, { preloadAppIconSetting } from "pages/appIconSetting";
 import Changelog from "pages/changelog/changelog";
 import plugins from "pages/plugins";
+import socialComposer from "pages/socialComposer";
 import Sponsors from "pages/sponsors";
 import themeSetting from "pages/themeSetting";
 import helpers from "utils/helpers";
@@ -106,6 +108,26 @@ export default function mainSettings() {
 			text: strings["plugins"],
 			icon: "extension",
 			info: strings["settings-info-main-plugins"],
+			category: categories.tools,
+			chevron: true,
+		},
+		{
+			key: "ai-profiles",
+			text: strings["social ai profiles"] || "AI persona profiles",
+			icon: "smart_toy",
+			info:
+				strings["social ai profiles settings info"] ||
+				"Create local AI persona profile drafts.",
+			category: categories.tools,
+			chevron: true,
+		},
+		{
+			key: "social-hub",
+			text: strings["social media"] || "Social Media",
+			icon: "share",
+			info:
+				strings["social hub info"] ||
+				"Draft posts and review account security reminders.",
 			category: categories.tools,
 			chevron: true,
 		},
@@ -282,6 +304,14 @@ export default function mainSettings() {
 
 			case "plugins":
 				plugins();
+				break;
+
+			case "ai-profiles":
+				AIProfiles();
+				break;
+
+			case "social-hub":
+				socialComposer();
 				break;
 
 			case "formatter":
